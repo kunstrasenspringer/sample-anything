@@ -2,6 +2,8 @@
 
 A macOS menu bar app that records whatever your Mac is playing. Requires macOS 14.4 or later and Xcode to build.
 
+<img src="docs/screenshot.png" width="320" alt="The Sample Anything panel: source picker, Record and Save Last 30 Seconds buttons, and a list of samples">
+
     ./build.sh             # builds build/Sample Anything.app
     ./build.sh --install   # also copies it to /Applications
 
