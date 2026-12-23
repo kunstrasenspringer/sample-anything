@@ -21,3 +21,7 @@ Set `SIGN_IDENTITY` to a code signing identity to avoid that. If samples are sil
 System Settings → Privacy & Security → Screen & System Audio Recording.
 
 The icon is drawn by `make-icon.swift`; run `swift make-icon.swift` after changing it, then rebuild.
+
+## License
+
+[MIT](LICENSE)
