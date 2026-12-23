@@ -9,6 +9,7 @@ func timeString(_ seconds: Double) -> String {
 struct PanelView: View {
     let recorder: Recorder
     let library: Library
+    let loginItem: LoginItem
     let toggle: () -> Void
     let grab: () -> Void
     @AppStorage("keepLast") private var keepLast = true
@@ -41,6 +42,10 @@ struct PanelView: View {
                 .frame(height: min(CGFloat(library.samples.count) * 44, 264))
             }
             Divider()
+            Toggle("Start at login", isOn: Binding(
+                get: { loginItem.isOn },
+                set: { on in attempt { try loginItem.set(on) } }))
+                .toggleStyle(.checkbox)
             footer
         }
         .padding(14)

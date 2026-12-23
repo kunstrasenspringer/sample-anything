@@ -13,6 +13,7 @@ A macOS menu bar app that records whatever your Mac is playing. Requires macOS 1
 - **Stop:** click the menu bar icon or press ⌃⌥⌘R again. Right-click opens the panel without stopping.
 - **Save the last 30 seconds:** click Save Last 30 Seconds in the panel, or press ⌃⌥⌘S in any app.
   For this the app listens all the time, but holds the sound in memory only. Untick "Keep last 30 seconds" to turn it off.
+- **Start at login:** tick the box in the panel. Install the app to /Applications first, so macOS opens that copy.
 - **Use a sample:** drag it from the panel into Finder or a music app. Files are in `~/Music/Sample Anything`.
 
 Sound is captured with a Core Audio process tap, before it reaches the output device, so speakers,

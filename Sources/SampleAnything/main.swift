@@ -5,6 +5,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let recorder = Recorder()
     private let library = Library()
+    private let loginItem = LoginItem()
     private let popover = NSPopover()
     private var statusItem: NSStatusItem!
     private var hotKeys: [EventHotKeyRef?] = []
@@ -23,7 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         button.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
 
         let host = NSHostingController(rootView: PanelView(
-            recorder: recorder, library: library, toggle: { [unowned self] in toggle() },
+            recorder: recorder, library: library, loginItem: loginItem, toggle: { [unowned self] in toggle() },
             grab: { [unowned self] in grab() }))
         host.sizingOptions = .preferredContentSize
         popover.contentViewController = host
@@ -88,6 +89,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let button = statusItem.button else { return }
         library.reload()
         library.reloadApps()
+        loginItem.refresh()
         NSApp.activate()
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         popover.contentViewController?.view.window?.makeKey()
